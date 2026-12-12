@@ -120,6 +120,8 @@ func _on_node_added(node: Node, editor_settings_dialog:Node) -> void:
 				_on_tooltip_entered(tooltip_helper)
 
 func _on_tooltip_entered(tooltip_helper:EditorHelpBitToolTipHelper) -> void:
+	if not tooltip_helper.editor_help_bit:
+		return
 	for property:String in _setting_description_list.keys():
 		if tooltip_helper.title_label.get_parsed_text().ends_with(property):
 			tooltip_helper.text_label.bbcode_enabled = true
